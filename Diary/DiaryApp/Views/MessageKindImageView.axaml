@@ -33,6 +33,9 @@
         <Image IsVisible="{Binding Kind, Converter={StaticResource MessageKindSelectedToVisibilityConverter}}"
        Source="avares://DiaryApp/Assets/Images/selected.png" 
        Width="24" Height="24" />
+        <Image IsVisible="{Binding Kind, Converter={StaticResource MessageKindInfoToVisibilityConverter}}"
+       Source="avares://DiaryApp/Assets/Images/info.png" 
+       Width="24" Height="24" />
 
 
      </Grid>

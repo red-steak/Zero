@@ -7,7 +7,7 @@ namespace DiaryApp.Servicies
 {
     public interface IFilesService
     {
-        Task<ICollection<FileData>> LoadFilesAsync();
-        Task<(bool, Exception?) > SaveFilesAsync(ICollection<FileData> files);
+        Task<(Exception?, ICollection<FileData>)> LoadFilesAsync();
+        Task<(bool, Exception?)> SaveFilesAsync(ICollection<FileData> files);
     }
 }

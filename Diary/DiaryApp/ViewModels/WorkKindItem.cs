@@ -1,11 +1,12 @@
-﻿using DiaryApp.Enums;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+using DiaryApp.Enums;
 
 namespace DiaryApp.ViewModels
 {
-    public class WorkKindItem
+    public partial class WorkKindItem: ViewModelBase
     {
-        public string Name { get; set; }
-        public WorkKind Value { get; set; }
+        [ObservableProperty] string _name;
+        [ObservableProperty] WorkKind _value;
         public WorkKindItem(string name, WorkKind value)
         {
             Name = name;

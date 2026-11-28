@@ -7,30 +7,11 @@
              xmlns:vm="using:DiaryApp.ViewModels"
              x:Class="DiaryApp.Views.TagsView"
              x:DataType="vm:DiaryEntryViewModel"
-             >
+             Padding="6">
 <StackPanel Spacing="10">
-    <TextBlock Text="Tagy zápisu:" FontWeight="SemiBold" />
+    <TextBlock Text="Tagy" FontWeight="SemiBold" />
 
-    <!-- Seznam aktivních tagů (zalamovací mřížka) -->
-    <ItemsControl ItemsSource="{Binding Tags}">
-        <ItemsControl.ItemsPanel>
-            <ItemsPanelTemplate>
-                <WrapPanel />
-            </ItemsPanelTemplate>
-        </ItemsControl.ItemsPanel>
-        <ItemsControl.ItemTemplate>
-            <DataTemplate>
-                <Border Background="Black" CornerRadius="4" Padding="4" Margin="2">
-                    <StackPanel Orientation="Horizontal" Spacing="4">
-                        <TextBlock Text="{Binding}" />
-                        <Button Content="X" Command="{Binding Entry.RemoveTagCommand}" CommandParameter="{Binding .}" />
-                    </StackPanel>
-                </Border>
-            </DataTemplate>
-        </ItemsControl.ItemTemplate>   
-    </ItemsControl>
-
-    <Grid ColumnDefinitions="*, Auto">
+    <Grid ColumnDefinitions="360, Auto">
         <!-- AutoCompleteBox pro našeptávání existujících tagů -->
         <AutoCompleteBox ItemsSource="{Binding AllTags}"
                             Text="{Binding NewTagInput, Mode=TwoWay}"
@@ -56,6 +37,26 @@
                 Margin="8,0,0,0"
                 VerticalAlignment="Stretch" />
     </Grid>
+
+    <!-- Seznam aktivních tagů (zalamovací mřížka) -->
+    <ItemsControl
+        ItemsSource="{Binding Tags}">
+        <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+                <WrapPanel Orientation="Horizontal" />
+            </ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+            <DataTemplate>
+                <Border Background="Black" CornerRadius="4" Padding="4" Margin="2">
+                    <StackPanel Orientation="Horizontal" Spacing="4">
+                        <TextBlock Text="{Binding}" />
+                        <Button Foreground="DarkRed" Content="X" Command="{Binding Entry.RemoveTagCommand}" CommandParameter="{Binding .}" />
+                    </StackPanel>
+                </Border>
+            </DataTemplate>
+        </ItemsControl.ItemTemplate>   
+    </ItemsControl>
 
 </StackPanel>
 </UserControl>

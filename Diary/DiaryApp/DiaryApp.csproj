@@ -4,7 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <ApplicationIcon>favicon.ico</ApplicationIcon>
+    <ApplicationIcon>diary.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>
@@ -12,7 +12,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="favicon.ico" />
+    <Content Include="diary.ico" />
   </ItemGroup>
 
   <ItemGroup>
@@ -59,6 +59,9 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Update="Views\PropertiesView.axaml.cs">
+      <DependentUpon>PropertiesView.axaml</DependentUpon>
+    </Compile>
     <Compile Update="Views\TagsView.axaml.cs">
       <DependentUpon>TagsView.axaml</DependentUpon>
     </Compile>

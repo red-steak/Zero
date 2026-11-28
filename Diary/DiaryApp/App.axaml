@@ -11,18 +11,85 @@
     </Application.DataTemplates>
 
     <Application.Styles>
-        <FluentTheme />
+        <FluentTheme>
+            <FluentTheme.Palettes>
+                <ColorPaletteResources x:Key="Dark"
+                                       Accent="#2E7D32"
+                                       RegionColor="#0C170F"
+                                       AltHigh="#132418"
+                                       AltLow="#09120B"
+                                       AltMedium="#101F14"
+                                       AltMediumHigh="#16291C"
+                                       AltMediumLow="#0D1910"
+                                       BaseHigh="#E6F2E9"
+                                       BaseLow="#243D2B"
+                                       BaseMedium="#7A9982"
+                                       BaseMediumHigh="#A7C4AE"
+                                       BaseMediumLow="#4A6B53"
+                                       ChromeAltLow="#16291C"
+                                       ChromeBlackHigh="#050A06"
+                                       ChromeBlackLow="#16291C"
+                                       ChromeBlackMedium="#0A140D"
+                                       ChromeBlackMediumLow="#0F1D13"
+                                       ChromeDisabledHigh="#1D3323"
+                                       ChromeDisabledLow="#52705A"
+                                       ChromeGray="#3A5742"
+                                       ChromeHigh="#2B4533"
+                                       ChromeLow="#112015"
+                                       ChromeMedium="#16291C"
+                                       ChromeMediumLow="#132418"
+                                       ChromeWhite="#F0F7F2"
+                                       ErrorText="#FF8A80"
+                                       ListLow="#16291C"
+                                       ListMedium="#1F3826" />
+            </FluentTheme.Palettes>
+        </FluentTheme>
+
+        <!-- Globální styl pro okna a karty -->
+        <Style Selector="Window">
+            <Setter Property="Background" Value="{DynamicResource AppWindowBackgroundBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource AppTextPrimaryBrush}" />
+        </Style>
+
+        <Style Selector="Border.card">
+            <Setter Property="Background" Value="{DynamicResource AppCardBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource AppCardBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="12" />
+        </Style>
     </Application.Styles>
 
     <Application.Resources>
-        <converters:MessageKindDownloadToVisibilityConverter x:Key="MessageKindDownloadToVisibilityConverter" />
-        <converters:MessageKindUploadToVisibilityConverter x:Key="MessageKindUploadToVisibilityConverter" />
-        <converters:MessageKindUndefinedToVisibilityConverter x:Key="MessageKindUndefinedToVisibilityConverter" />
-        <converters:MessageKindErrorToVisibilityConverter x:Key="MessageKindErrorToVisibilityConverter" />
-        <converters:MessageKindSuccessToVisibilityConverter x:Key="MessageKindSuccessToVisibilityConverter" />
-        <converters:MessageKindWarningToVisibilityConverter x:Key="MessageKindWarningToVisibilityConverter" />
-        <converters:MessageKindInfoToVisibilityConverter x:Key="MessageKindInfoToVisibilityConverter" />
-        <converters:MessageKindExecutedToVisibilityConverter x:Key="MessageKindExecutedToVisibilityConverter" />
-        <converters:MessageKindSelectedToVisibilityConverter x:Key="MessageKindSelectedToVisibilityConverter" />
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Dark">
+                    <!-- Vlastní sémantické štětce pro layout -->
+                    <SolidColorBrush x:Key="AppWindowBackgroundBrush" Color="#0B160E" />
+                    <SolidColorBrush x:Key="AppPanelBackgroundBrush" Color="#112116" />
+                    <SolidColorBrush x:Key="AppCardBackgroundBrush" Color="#162B1D" />
+                    <SolidColorBrush x:Key="AppCardBorderBrush" Color="#264731" />
+                    <SolidColorBrush x:Key="AppAccentBrush" Color="#2E7D32" />
+                    <SolidColorBrush x:Key="AppAccentHoverBrush" Color="#388E3C" />
+                    <SolidColorBrush x:Key="AppTextPrimaryBrush" Color="#E6F2E9" />
+                    <SolidColorBrush x:Key="AppTextMutedBrush" Color="#8FB097" />
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+        
+            <converters:MoodConverter x:Key="MoodConverter" />
+            <converters:CravingConverter x:Key="CravingConverter" />
+
+            <converters:MessageKindDownloadToVisibilityConverter x:Key="MessageKindDownloadToVisibilityConverter" />
+            <converters:MessageKindUploadToVisibilityConverter x:Key="MessageKindUploadToVisibilityConverter" />
+            <converters:MessageKindUndefinedToVisibilityConverter x:Key="MessageKindUndefinedToVisibilityConverter" />
+            <converters:MessageKindErrorToVisibilityConverter x:Key="MessageKindErrorToVisibilityConverter" />
+            <converters:MessageKindSuccessToVisibilityConverter x:Key="MessageKindSuccessToVisibilityConverter" />
+            <converters:MessageKindWarningToVisibilityConverter x:Key="MessageKindWarningToVisibilityConverter" />
+            <converters:MessageKindInfoToVisibilityConverter x:Key="MessageKindInfoToVisibilityConverter" />
+            <converters:MessageKindExecutedToVisibilityConverter x:Key="MessageKindExecutedToVisibilityConverter" />
+            <converters:MessageKindSelectedToVisibilityConverter x:Key="MessageKindSelectedToVisibilityConverter" />
+
+        </ResourceDictionary>
     </Application.Resources>
+
 </Application>

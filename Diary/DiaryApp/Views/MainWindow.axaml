@@ -7,7 +7,7 @@
         x:Class="DiaryApp.Views.MainWindow"
         x:DataType="vm:MainViewModel"
         xmlns:views="clr-namespace:DiaryApp.Views"
-        Icon="/Assets/favicon.ico"
+        Icon="/Assets/diary.ico"
         Title="{Binding Title}">
 
     <Design.DataContext>
@@ -15,8 +15,99 @@
              to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
         <vm:MainViewModel />
     </Design.DataContext>
-<Grid>
-    <views:MainView DataContext="{Binding .}"/>    
+    <Grid 
+        RowDefinitions="Auto, *">
+    
+        <WrapPanel>
+            
+            <Button 
+                    Width="270"
+                    Command="{Binding ListViewModel.CreateNewEntryCommand}" 
+                    HorizontalAlignment="Stretch" Margin="12">
+                <StackPanel
+                    Orientation="Horizontal">                    
+                    <Image
+                        Source="avares://DiaryApp/Assets/Images/diary.png"
+                        Width="64"
+                        Height="64" />
+                    
+                    <TextBlock 
+                        Margin="4,8" 
+                        Padding="12"
+                        FontWeight="Bold"
+                        Foreground="GhostWhite"
+                        FontSize="24"
+                        Text="Nový zápis"/>
+                </StackPanel>
+            </Button>
+
+            <Button 
+                    Width="220"
+                    Padding="4,8,4,2"
+                    Command="{Binding ListViewModel.SortCommand}"
+                    HorizontalAlignment="Stretch" Margin="6,3">
+                            <StackPanel                                        
+                                Orientation="Horizontal">
+                    <Image 
+                        Source="avares://DiaryApp/Assets/Images/sort.png"
+                        Width="48"
+                        Height="48" />
+                    <TextBlock Margin="4,8" Text="Seřadit dle data"/>
+                </StackPanel>
+            </Button>
+
+            
+            <Button 
+                    Width="220"
+                    Command="{Binding LoadedCommand}"
+                    Padding="4,8,4,2"
+                    HorizontalAlignment="Stretch" Margin="6,3">
+                <StackPanel                                        
+                    Orientation="Horizontal">
+                    <Image 
+                        Source="avares://DiaryApp/Assets/Images/download.png"
+                        Width="48"
+                        Height="48" />
+                    <TextBlock Margin="4,8" Text="Znovu načíst"/>
+                </StackPanel>
+            </Button>
+
+            <Button 
+                    Width="220"
+                    Margin="6,3"
+                        FontWeight="Bold"
+                        Command="{Binding SaveAndPublishCommand}"
+                        HorizontalAlignment="Stretch">
+                <StackPanel
+                    Orientation="Horizontal">
+                        <Image 
+                            Source="avares://DiaryApp/Assets/Images/executed.png"
+                            Width="48"
+                            Height="48" />
+                        <TextBlock Margin="4,8" Text="Uložit &amp; Publikovat"/>
+                </StackPanel>
+            </Button>
+    
+            <Button 
+                    Width="220"
+                    Margin="6,3"                                 
+                        Command="{Binding OpenDocumentCommand}"
+                        HorizontalAlignment="Stretch">
+                    <StackPanel
+                        Orientation="Horizontal">
+                            <Image 
+                                Source="avares://DiaryApp/Assets/Images/pdf.png"
+                                Width="48"
+                                Height="48" />
+                            <TextBlock Margin="4,8" Text="Prohlédnout PDF"/>
+                        </StackPanel>
+            </Button>
+        </WrapPanel>
+
+    <views:MainView 
+        Grid.ColumnSpan="5"
+        Grid.Row="1"
+        DataContext="{Binding .}"/>    
 </Grid>
 
 </Window>

@@ -1,6 +1,8 @@
-﻿namespace DiaryApp.ViewModels
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+
+namespace DiaryApp.ViewModels
 {
-    public class Tag
+    public partial class Tag : ViewModelBase
     {
         public Tag(string value, DiaryEntryViewModel entry)
         {
@@ -8,7 +10,7 @@
             Entry = entry;
         }
 
-        public string Value { get; set; } = string.Empty;
+        [ObservableProperty] string _value = string.Empty;
         public DiaryEntryViewModel Entry { get; set; }
         override public string ToString()
         {

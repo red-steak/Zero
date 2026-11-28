@@ -1,8 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using DiaryApp.Enums;
 using System;
-using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 
@@ -29,7 +27,7 @@ public partial class DiaryEntryViewModel: ViewModelBase
     [ObservableProperty] DateTimeOffset? _dateOffset;
     [ObservableProperty] string _markdownContent = string.Empty;
     [ObservableProperty] string _note = string.Empty;
-    [ObservableProperty] WorkKind _workDayKind = WorkKind.Undefined;
+    [ObservableProperty] WorkKindItem? _workDayKind;
     [ObservableProperty] ObservableCollection<Tag> _tags = [];
     [ObservableProperty] bool? _trip = false;
     [ObservableProperty] bool _freeTimeActivity = false;
@@ -38,6 +36,7 @@ public partial class DiaryEntryViewModel: ViewModelBase
 
     public ObservableCollection<Tag> AllTags { get; set; } = [];
 
+    public AttributesViewModel Attributes { get; } = new();
 
     // Tato metoda se automaticky zavolá pokaždé, když se změní NewTagInput (díky CommunityToolkitu)
     partial void OnNewTagInputChanged(string value)
@@ -58,7 +57,7 @@ public partial class DiaryEntryViewModel: ViewModelBase
             // Zbytek textu (pokud uživatel napsal víc naráz) vrátíme zpět do inputu
             NewTagInput = parts.Length > 1 ? parts[1].TrimStart() : string.Empty;
         }
-    }
+    }    
 
     [RelayCommand]
     private void AddTag()
@@ -106,17 +105,6 @@ public partial class DiaryEntryViewModel: ViewModelBase
             AllTags.Remove(allTagsTag);
         }
     }
-
-    public List<WorkKindItem> WorkKinds { get; } =
-    [
-        new WorkKindItem("Nedefinováno", WorkKind.Undefined),
-        new WorkKindItem("Bez práce", WorkKind.NoWork),
-        new WorkKindItem("Ranní směna", WorkKind.MorningShift),
-        new WorkKindItem("Odpolední směna", WorkKind.AfternoonShift),
-        new WorkKindItem("Noční směna", WorkKind.NightShift),
-        new WorkKindItem("Celý den", WorkKind.FullDay),
-        new WorkKindItem("Ranní a večerní směna", WorkKind.MorningAndEveningShift)
-    ];
 
     partial void OnMarkdownContentChanged(string value)
     {

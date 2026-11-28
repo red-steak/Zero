@@ -1,12 +1,12 @@
-﻿using Avalonia.Collections;
-using Avalonia.Platform.Storage;
-using AvaloniaEdit.Utils;
+﻿using Avalonia.Platform.Storage;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using DiaryApp.Enums;
 using DiaryApp.Servicies;
-using Markdown.Avalonia.Html.Core;
 using System;
 using System.Collections.ObjectModel;
+using System.Diagnostics;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -14,7 +14,10 @@ namespace DiaryApp.ViewModels;
 
 public partial class MainViewModel : ViewModelBase
 {
-    public DiaryListViewModel ListViewModel { get; } = new();
+    [ObservableProperty]
+    string _title = "Diary App";
+
+    public DiaryListViewModel ListViewModel { get; }
     public ISettingsService Service { get; }
     public IFilesService FilesService { get; }
 
@@ -30,6 +33,21 @@ public partial class MainViewModel : ViewModelBase
                 LastMessage = Messages.Last();
             }
         };
+
+        ListViewModel = new(this);
+    }
+
+    [RelayCommand] void OpenDocument()
+    {
+        var fileName = Path.Combine(Folder, "MyDiary.pdf");
+        try
+        {
+            Process.Start(fileName);
+        }
+        catch (Exception ex)
+        {
+             MessError($"'MyDiary.pdf' neexistuje ve složce: '{Folder}'. [Uložit & Publikovat]");
+        }
     }
 
     [RelayCommand]
@@ -41,7 +59,19 @@ public partial class MainViewModel : ViewModelBase
         var messFolder = $"Nastavení načtena. Pracovní složka: {Folder}";
         MessSuccess(messFolder);
 
-        var files = await FilesService.LoadFilesAsync();
+        var (exception, files) = await FilesService.LoadFilesAsync();
+
+        if (exception != null)
+        {
+            // Zde můžete přidat logiku pro zobrazení chybové zprávy uživateli
+            var mess = $"Chyba při načítání souborů: {exception.Message}";
+            Console.WriteLine(mess);
+            MessError(mess);
+        }
+        else
+        {
+            MessDownload();
+        }
 
         ListViewModel.Entries = [
             ..files.Select(f =>
@@ -54,16 +84,15 @@ public partial class MainViewModel : ViewModelBase
                     Date = f.DateAndTime,
                     IsDirty = false,
                     Trip = f.Trip,
-                    WorkDayKind = f.WorkKind,
+                    WorkDayKind = ListViewModel.WorkKinds.FirstOrDefault(x => x.Value == f.WorkKind?.Value) ,
+                    FreeTimeActivity = f.FreeTimeActivity
                 };
 
                 entry.Tags = [..f.Tags.Select(x => new Tag(x, entry))];
 
                 return entry;
-            })
+            }).OrderByDescending(x => x.Date)
         ];
-
-        MessDownload();
 
         ListViewModel.EntrySelected += OnEntrySelected;
 
@@ -74,8 +103,6 @@ public partial class MainViewModel : ViewModelBase
         else
         {
             ListViewModel.CreateNewEntryCommand.Execute(null);
-            var mess = $"Vytvořen první záznam: {ListViewModel.SelectedEntry?.FileName}";
-            MessExecuted(mess);
         }
 
         var allTags = new ObservableCollection<Tag>();
@@ -92,7 +119,7 @@ public partial class MainViewModel : ViewModelBase
         ListViewModel.SelectedEntry!.Tags = allTags;
     }
 
-    private void MessDownload()
+    public void MessDownload()
     {
         Messages.Add(new MessageViewModel
         {
@@ -143,7 +170,7 @@ public partial class MainViewModel : ViewModelBase
         }
     }
 
-    private void MessExecuted(string mess)
+    public void MessExecuted(string mess)
     {
         Messages.Add(new MessageViewModel
         {
@@ -187,7 +214,7 @@ public partial class MainViewModel : ViewModelBase
 
     }
 
-    private void MessError(string mess)
+    public void MessError(string mess)
     {
         Messages.Add(new MessageViewModel
         {
@@ -197,7 +224,7 @@ public partial class MainViewModel : ViewModelBase
         });
     }
 
-    private void MessSuccess(string mess)
+    public void MessSuccess(string mess)
     {
         Messages.Add(new MessageViewModel
         {
@@ -207,7 +234,7 @@ public partial class MainViewModel : ViewModelBase
         });
     }
 
-    private void MessUploaded()
+    public void MessUploaded()
     {
         Messages.Add(new MessageViewModel
         {
@@ -219,17 +246,36 @@ public partial class MainViewModel : ViewModelBase
 
     private void OnEntrySelected(DiaryEntryViewModel entry)
     {
-        Title = $"Diary App - {entry.FileName}";
+        Title = $"{entry.Date:D} -> {entry.FileName}";
         MessSelected(entry);
     }
 
-    private void MessSelected(DiaryEntryViewModel entry)
+    public void MessSelected(DiaryEntryViewModel? entry)
+    {
+        if (entry is not null)
+        {
+            var mess = $"Záznam vybrán: {entry.Date:D} -> {entry.FileName}";
+            var kind = MessageKind.Selected;
+            Messages.Add(new MessageViewModel
+            {
+                Message = mess,
+                Timestamp = DateTime.Now,
+                Kind = kind
+            });
+        }
+        else
+        {
+            MessInfo("Přidejte záznam [+]...");
+        }
+    }
+
+    public void MessInfo(string mess)
     {
         Messages.Add(new MessageViewModel
         {
-            Message = $"Záznam vybrán: {entry.FileName}",
+            Message = $"{mess}",
             Timestamp = DateTime.Now,
-            Kind = Enums.MessageKind.Selected
+            Kind = Enums.MessageKind.Info
         });
     }
 }

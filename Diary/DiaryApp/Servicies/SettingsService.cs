@@ -1,5 +1,6 @@
 ﻿using DiaryApp.Models;
 using System.IO;
+using System.Text.Json;
 using System.Threading.Tasks;
 
 namespace DiaryApp.Servicies
@@ -19,11 +20,12 @@ namespace DiaryApp.Servicies
                 return new Settings();
             }
             var json = await File.ReadAllTextAsync(_settingsFilePath);
-            return System.Text.Json.JsonSerializer.Deserialize<Settings>(json) ?? new Settings();
+            return JsonSerializer.Deserialize<Settings>(json) ?? new Settings();
         }
         public async Task SaveSettingsAsync(Settings settings)
         {
-            var json = System.Text.Json.JsonSerializer.Serialize(settings, new System.Text.Json.JsonSerializerOptions { WriteIndented = true });
+            JsonSerializerOptions options = new();
+            string json = JsonSerializer.Serialize(settings, options);
             await File.WriteAllTextAsync(_settingsFilePath, json);
         }
     }
