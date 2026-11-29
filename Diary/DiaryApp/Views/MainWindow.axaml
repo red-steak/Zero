@@ -1,4 +1,6 @@
 <Window xmlns="https://github.com/avaloniaui"
+        xmlns:avalonia="using:ColorTextBlock.Avalonia"
+        xmlns:avaloniaedit="https://github.com/avaloniaui/avaloniaedit"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:vm="using:DiaryApp.ViewModels"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -8,8 +10,14 @@
         x:DataType="vm:MainViewModel"
         xmlns:views="clr-namespace:DiaryApp.Views"
         Icon="/Assets/diary.ico"
-        Title="{Binding Title}">
-
+        WindowStartupLocation="CenterScreen"
+        WindowState="Maximized"
+        Padding="0"
+        BorderThickness="0"
+        WindowDecorations="BorderOnly"
+        Title="{Binding Title}"
+        >
+    
     <Design.DataContext>
         <!-- This only sets the DataContext for the previewer in an IDE,
              to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
@@ -17,92 +25,129 @@
     </Design.DataContext>
     <Grid 
         RowDefinitions="Auto, *">
-    
-        <WrapPanel>
+        <DockPanel Margin="0">
+            <ItemsControl Margin="0"
+                DockPanel.Dock="Right" >
+                <StackPanel Margin="0" Orientation="Horizontal">
+
+                    <Button 
+                        Padding="0"
+                        Command="{Binding MinimalizeCommand}" 
+                        Background="Transparent"
+                        Width="20" 
+                        HorizontalContentAlignment="Right" 
+                        VerticalContentAlignment="Top" 
+                        FontWeight="SemiBold" 
+                        FontSize="24" 
+                        Content="▁"/>
+
+                    <Button 
+                        Margin="0"
+                        Padding="0"
+                        Command="{Binding ExitCommand}" 
+                        Background="Transparent"
+                        Width="20" 
+                        HorizontalContentAlignment="Right" 
+                        VerticalContentAlignment="Top" 
+                        FontWeight="SemiBold" 
+                        FontSize="24" 
+                        Content="×"/>
+
+                </StackPanel>
+                <Grid Width="48" Height="48" />
+            </ItemsControl>
+
+            <WrapPanel>
             
-            <Button 
-                    Width="270"
-                    Command="{Binding ListViewModel.CreateNewEntryCommand}" 
-                    HorizontalAlignment="Stretch" Margin="12">
-                <StackPanel
-                    Orientation="Horizontal">                    
-                    <Image
-                        Source="avares://DiaryApp/Assets/Images/diary.png"
-                        Width="64"
-                        Height="64" />
+                <HyperlinkButton 
+                    Background="Transparent"
+                        Width="270"
+                        Command="{Binding ListViewModel.CreateNewEntryCommand}" 
+                        HorizontalAlignment="Stretch" Margin="12">
+                    <StackPanel
+                        Orientation="Horizontal">                    
+                        <Image
+                            Source="avares://DiaryApp/Assets/Images/diary.png"
+                            Width="64"
+                            Height="64" />
                     
-                    <TextBlock 
-                        Margin="4,8" 
-                        Padding="12"
-                        FontWeight="Bold"
-                        Foreground="GhostWhite"
-                        FontSize="24"
-                        Text="Nový zápis"/>
-                </StackPanel>
-            </Button>
+                        <Label
+                            Margin="4,8" 
+                            Padding="12"
+                            FontWeight="Bold"
+                            FontSize="24"
+                            Content="Nový zápis"/>
+                    </StackPanel>
+                </HyperlinkButton>
 
-            <Button 
-                    Width="220"
-                    Padding="4,8,4,2"
-                    Command="{Binding ListViewModel.SortCommand}"
-                    HorizontalAlignment="Stretch" Margin="6,3">
-                            <StackPanel                                        
-                                Orientation="Horizontal">
-                    <Image 
-                        Source="avares://DiaryApp/Assets/Images/sort.png"
-                        Width="48"
-                        Height="48" />
-                    <TextBlock Margin="4,8" Text="Seřadit dle data"/>
-                </StackPanel>
-            </Button>
+                <HyperlinkButton
+                    Background="Transparent"
+                        Width="220"
+                        Padding="4,8,4,2"
+                        Command="{Binding ListViewModel.SortCommand}"
+                        HorizontalAlignment="Stretch" Margin="6,3">
+                                <StackPanel                                        
+                                    Orientation="Horizontal">
+                        <Image 
+                            Source="avares://DiaryApp/Assets/Images/sort.png"
+                            Width="64"
+                            Height="64" />
+                        <Label Margin="4" Content="Seřadit dle data"/>
+                    </StackPanel>
+                </HyperlinkButton>
 
             
-            <Button 
-                    Width="220"
-                    Command="{Binding LoadedCommand}"
-                    Padding="4,8,4,2"
-                    HorizontalAlignment="Stretch" Margin="6,3">
-                <StackPanel                                        
-                    Orientation="Horizontal">
-                    <Image 
-                        Source="avares://DiaryApp/Assets/Images/download.png"
-                        Width="48"
-                        Height="48" />
-                    <TextBlock Margin="4,8" Text="Znovu načíst"/>
-                </StackPanel>
-            </Button>
-
-            <Button 
-                    Width="220"
-                    Margin="6,3"
-                        FontWeight="Bold"
-                        Command="{Binding SaveAndPublishCommand}"
-                        HorizontalAlignment="Stretch">
-                <StackPanel
-                    Orientation="Horizontal">
+                <HyperlinkButton 
+                    Background="Transparent"
+                        Width="220"
+                        Command="{Binding LoadedCommand}"
+                        Padding="4,8,4,2"
+                        HorizontalAlignment="Stretch" Margin="6,3">
+                    <StackPanel                                        
+                        Orientation="Horizontal">
                         <Image 
-                            Source="avares://DiaryApp/Assets/Images/executed.png"
-                            Width="48"
-                            Height="48" />
-                        <TextBlock Margin="4,8" Text="Uložit &amp; Publikovat"/>
-                </StackPanel>
-            </Button>
-    
-            <Button 
-                    Width="220"
-                    Margin="6,3"                                 
-                        Command="{Binding OpenDocumentCommand}"
-                        HorizontalAlignment="Stretch">
+                            Source="avares://DiaryApp/Assets/Images/download.png"
+                            Width="64"
+                            Height="64" />
+                        <Label Margin="4" Content="Znovu načíst"/>
+                    </StackPanel>
+                </HyperlinkButton>
+
+                <HyperlinkButton
+                    Background="Transparent"
+                        Width="220"
+                        Margin="6,3"
+                            FontWeight="Bold"
+                            Command="{Binding SaveAndPublishCommand}"
+                            HorizontalAlignment="Stretch">
                     <StackPanel
                         Orientation="Horizontal">
                             <Image 
-                                Source="avares://DiaryApp/Assets/Images/pdf.png"
-                                Width="48"
-                                Height="48" />
-                            <TextBlock Margin="4,8" Text="Prohlédnout PDF"/>
-                        </StackPanel>
-            </Button>
-        </WrapPanel>
+                                Source="avares://DiaryApp/Assets/Images/executed.png"
+                                Width="64"
+                                Height="64" />
+                            <Label Margin="4" Content="Uložit &amp; Publikovat"/>
+                    </StackPanel>
+                </HyperlinkButton>
+    
+                <HyperlinkButton
+                    Background="Transparent"
+                        Width="220"
+                        Margin="6,3"                                 
+                            Command="{Binding OpenDocumentCommand}"
+                            HorizontalAlignment="Stretch">
+                        <StackPanel
+                            Orientation="Horizontal">
+                                <Image 
+                                    Source="avares://DiaryApp/Assets/Images/pdf.png"
+                                    Width="64"
+                                    Height="64" />
+                                <Label Margin="4" Content="Prohlédnout PDF"/>
+                            </StackPanel>
+                </HyperlinkButton>
+
+            </WrapPanel>
+        </DockPanel>    
 
     <views:MainView 
         Grid.ColumnSpan="5"

@@ -1,4 +1,5 @@
 ﻿using Avalonia;
+using CommunityToolkit.Mvvm.Messaging;
 using DiaryApp.Servicies;
 using DiaryApp.ViewModels;
 using Microsoft.Extensions.DependencyInjection;
@@ -29,6 +30,10 @@ sealed class Program
     {
         services.AddSingleton<ISettingsService, SettingsService>();
         services.AddSingleton<IFilesService, FilesService>();
+
+        // Sdílí stejnou instanci WeakReferenceMessenger.Default napříč celou aplikací
+        services.AddSingleton<IMessenger>(WeakReferenceMessenger.Default);
+
         services.AddTransient<MainViewModel>();
     }
 

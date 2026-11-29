@@ -1,7 +1,11 @@
-﻿using Avalonia.Platform.Storage;
+﻿using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Platform.Storage;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
 using DiaryApp.Enums;
+using DiaryApp.Messages;
 using DiaryApp.Servicies;
 using System;
 using System.Collections.ObjectModel;
@@ -21,10 +25,14 @@ public partial class MainViewModel : ViewModelBase
     public ISettingsService Service { get; }
     public IFilesService FilesService { get; }
 
-    public MainViewModel(ISettingsService settingsService, IFilesService filesService)
+    private IMessenger _messeneger;
+
+    public MainViewModel(IMessenger messenger, ISettingsService settingsService, IFilesService filesService)
     {
         Service = settingsService;
         FilesService = filesService;
+
+        _messeneger = messenger;
 
         Messages.CollectionChanged += (o, e) =>
         {
@@ -36,6 +44,18 @@ public partial class MainViewModel : ViewModelBase
 
         ListViewModel = new(this);
     }
+
+    [RelayCommand] void Exit()
+    {
+        _messeneger.Send<ExitMessage>(new());
+    }
+
+    [RelayCommand]
+    void Minimalize()
+    {
+        _messeneger.Send<MinimalizeMessage>(new());
+    }
+
 
     [RelayCommand] void OpenDocument()
     {

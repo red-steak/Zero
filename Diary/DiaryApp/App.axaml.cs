@@ -1,6 +1,8 @@
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
+using CommunityToolkit.Mvvm.Messaging;
+using DiaryApp.Messages;
 using DiaryApp.ViewModels;
 using DiaryApp.Views;
 using Microsoft.Extensions.DependencyInjection;
@@ -30,8 +32,16 @@ public partial class App : Application
             singleView.MainView = new MainView
             {
                 DataContext = Program.Services.GetRequiredService<MainViewModel>()
-            };
+            };            
         }
+
+        WeakReferenceMessenger.Default.Register<ExitMessage>(this, (_, msg) =>
+        {
+            if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+            {
+                desktop.Shutdown(msg.ExitCode);
+            }
+        });
 
         base.OnFrameworkInitializationCompleted();
     }

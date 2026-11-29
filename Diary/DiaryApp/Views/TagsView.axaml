@@ -13,7 +13,9 @@
 
     <Grid ColumnDefinitions="360, Auto">
         <!-- AutoCompleteBox pro našeptávání existujících tagů -->
-        <AutoCompleteBox ItemsSource="{Binding AllTags}"
+        <AutoCompleteBox 
+            BorderThickness="0,0,0,1"
+            ItemsSource="{Binding AllTags}"
                             Text="{Binding NewTagInput, Mode=TwoWay}"
                             PlaceholderText="Napiš tagy oddělené čárkou (např. práce, myšlenky)..."
                             FilterMode="Contains"
@@ -31,7 +33,8 @@
         </AutoCompleteBox>
 
     
-        <Button Grid.Column="1" 
+        <HyperlinkButton Grid.Column="1" 
+                Background="Transparent"
                 Content="Přidat" 
                 Command="{Binding AddTagCommand}" 
                 Margin="8,0,0,0"
@@ -48,10 +51,10 @@
         </ItemsControl.ItemsPanel>
         <ItemsControl.ItemTemplate>
             <DataTemplate>
-                <Border Background="Black" CornerRadius="4" Padding="4" Margin="2">
-                    <StackPanel Orientation="Horizontal" Spacing="4">
-                        <TextBlock Text="{Binding}" />
-                        <Button Foreground="DarkRed" Content="X" Command="{Binding Entry.RemoveTagCommand}" CommandParameter="{Binding .}" />
+                <Border Background="Transparent" CornerRadius="4" Padding="1" Margin="8,2">
+                    <StackPanel Orientation="Horizontal" Spacing="1">
+                        <TextBlock Text="{Binding .}" Padding="8,8,0,2"/>
+                        <Button Background="Transparent" Foreground="DarkRed" Content="×" Command="{Binding Entry.RemoveTagCommand}" CommandParameter="{Binding .}" />
                     </StackPanel>
                 </Border>
             </DataTemplate>

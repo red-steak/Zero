@@ -12,114 +12,149 @@
 
     <TabControl>
         <TabItem Header="Základní">
-            <Grid ColumnDefinitions="240, *" RowDefinitions="Auto, Auto, Auto, *">
-                        
-            <CalendarDatePicker
-                VerticalAlignment="Center"
-                Margin="12"
-                Grid.Column="0" Grid.Row="0" SelectedDate="{Binding ListViewModel.SelectedEntry.Date}" 
-                    FontWeight="Bold" FontSize="16" />
+            <Grid ColumnDefinitions="340, *" RowDefinitions="Auto, Auto, Auto, *">
+            <StackPanel Orientation="Horizontal" Grid.Column="0" Grid.Row="0" >
+                <TextBlock Text="Datum" Margin="12"/>
+                <CalendarDatePicker
+                    BorderThickness="0,0,0,1"
+                    VerticalAlignment="Center"
+                    Margin="12"
+                    SelectedDate="{Binding ListViewModel.SelectedEntry.Date}" 
+                        FontWeight="Bold" FontSize="16" />                
+            </StackPanel>            
+
             <StackPanel 
-                VerticalAlignment="Center"
                 Grid.Column="1"  Grid.Row="0"  
                 Orientation="Horizontal"
                 Margin="12">
                 <TextBlock Margin="20" Text="Poznámka"/>    
-                <TextBox                            
-                    Margin="12"
+                <TextBox                     
+                    BorderThickness="0,0,0,1"
+                    Margin="8"
                     TextWrapping="Wrap"
                     Width="300"
                     Text="{Binding ListViewModel.SelectedEntry.Note}"
-                    FontWeight="Bold" FontSize="16"                     PlaceholderText="Poznámka"/>
+                    FontWeight="SemiBold" FontSize="16"                     
+                    PlaceholderText="Poznámka"/>
             </StackPanel>
-            <CheckBox 
-                Margin="12"
-                Grid.Column="0"  Grid.Row="1" IsChecked="{Binding ListViewModel.SelectedEntry.Trip}"
-                    Content="Cestování" />
-            <CheckBox Grid.Column="1"
-                      Margin="12"
-                      Grid.Row="1" IsThreeState="True" IsChecked="{Binding ListViewModel.SelectedEntry.FreeTimeActivity, Mode=TwoWay}"
-                    Content="Aktivita ve volném čase" />
+
             <StackPanel
                 Margin="12"
-                Grid.Column="0" Grid.Row="2" Orientation="Vertical">
-                <TextBlock Text="Práce" Margin="20"/>
-                <ComboBox PlaceholderText="Vyberte dnešní druh práce"
+                Grid.Column="0" Grid.Row="1" Orientation="Horizontal">
+                <TextBlock Text="Práce" Margin="12"/>
+                <ComboBox 
+                    BorderThickness="0,0,0,1"
+                    PlaceholderText="Vyberte dnešní druh práce"
                         DisplayMemberBinding="{Binding Name}"
                         SelectedValueBinding="{Binding .}"
                         AutoScrollToSelectedItem="True"                                  
                         SelectedItem="{Binding ListViewModel.SelectedEntry.WorkDayKind}"
                         ItemsSource="{Binding ListViewModel.WorkKinds}"
-                        Margin="0,0,0,10" />
+                        Margin="12" />
             </StackPanel>
 
-            <StackPanel Grid.Column="1" Grid.Row="2" 
+            <StackPanel Grid.Column="1" Grid.Row="1" 
                 DockPanel.Dock="Top" Orientation="Horizontal">
                 <views:TagsView Grid.Row="3" Grid.ColumnSpan="2" DataContext="{Binding ListViewModel.SelectedEntry}" Margin="0,0,0,10"/>
             </StackPanel>
+
+            <CheckBox 
+                Margin="12"
+                Grid.Column="0"  Grid.Row="2" IsChecked="{Binding ListViewModel.SelectedEntry.Trip}"
+                    Content="Cestování" />
+            <CheckBox Grid.Column="1"
+                      Margin="12"
+                      Grid.Row="2" IsThreeState="True" IsChecked="{Binding ListViewModel.SelectedEntry.FreeTimeActivity, Mode=TwoWay}"
+                    Content="Aktivita ve volném čase" />
         </Grid>
         </TabItem>
+
+
+
         <TabItem Header="Nálada &amp; Chutě">
         <ScrollViewer Grid.Row="1">
 
             <Grid ColumnDefinitions="Auto, Auto">
             
-                 <Border Grid.Column="0" CornerRadius="5" BorderThickness="1" UseLayoutRounding="True" BorderBrush="DarkOliveGreen" Margin="6">
+                 <Border Grid.Column="0" CornerRadius="5" BorderThickness="0" UseLayoutRounding="True" BorderBrush="DarkOliveGreen" Margin="6">
 
                     <Grid 
                     Margin="20" 
-                      RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto">
-                    <TextBlock Padding="12" Text=" - -  Nálada - - "/>
+                    ColumnDefinitions="Auto, Auto"  
+                    RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto">
+
+                    <TextBlock Padding="12" Text="Nálada" Grid.ColumnSpan="2"/>
             
                     <TextBlock 
                           Text="Ráno" 
                           Grid.Row="1" Grid.Column="0"
                           />
-                    <Slider Grid.Row="2" Grid.Column="0" Maximum="100" Minimum="-100" 
-                            Width="240"
-                            Value="{Binding ListViewModel.SelectedEntry.Attributes.MorningMood}" />
+
                     <TextBlock 
-                        Margin="12,12,12,40"
-                        Grid.Row="3" Grid.Column="0" Text="{Binding ListViewModel.SelectedEntry.Attributes.MorningMood, Converter={StaticResource MoodConverter}}" />
+                        TextAlignment="Left"
+                        Grid.Row="1" Grid.Column="1" Text="{Binding ListViewModel.SelectedEntry.Attributes.MorningMood, Converter={StaticResource MoodConverter}}" />
+
+                    <Slider 
+                        Grid.Row="2" 
+                        Grid.Column="0" 
+                        Grid.ColumnSpan="2" 
+                        Width="240"
+                        Maximum="100" 
+                        Minimum="-100" 
+                        Value="{Binding ListViewModel.SelectedEntry.Attributes.MorningMood}" />
+
+
+
 
                     <TextBlock 
                           Text="Přes den" 
-                          Grid.Row="4" Grid.Column="0"
+                          Grid.Row="3" Grid.Column="0"
                           />
-                    <Slider Grid.Row="5" Grid.Column="0" Maximum="100" Minimum="-100" 
+                    <TextBlock Grid.Row="3" Grid.Column="1" 
+                        TextAlignment="Left"
+                        Text="{Binding
+    ListViewModel.SelectedEntry.Attributes.DayMood, Converter={StaticResource MoodConverter}}" />
+
+                    <Slider Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Maximum="100" Minimum="-100" 
+                            
                             Width="240"
                             Value="{Binding ListViewModel.SelectedEntry.Attributes.DayMood}" />
-                    <TextBlock Grid.Row="6" Grid.Column="0" 
-                         Margin="12,12,12,40"      
-                         Text="{Binding
-    ListViewModel.SelectedEntry.Attributes.DayMood, Converter={StaticResource MoodConverter}}" />
+
+
 
                     <TextBlock 
                           Text="Večer" 
-                          Grid.Row="7" Grid.Column="0"
+                          Grid.Row="5" Grid.Column="0"
                           />
-                    <Slider Grid.Row="8" Grid.Column="0" Maximum="100" Minimum="-100" 
+                    
+                    <TextBlock 
+                        Grid.Row="5" 
+                        Grid.Column="1" 
+                        TextAlignment="Left"
+                        Text="{Binding ListViewModel.SelectedEntry.Attributes.EveningMood, Converter={StaticResource MoodConverter}}" />
+
+                    <Slider Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" Maximum="100" Minimum="-100" 
                             Width="240"
                             Value="{Binding ListViewModel.SelectedEntry.Attributes.EveningMood}" />
-                    <TextBlock 
-                        Margin="12,12,12,40"
-                        Grid.Row="9" Grid.Column="0" Text="{Binding ListViewModel.SelectedEntry.Attributes.EveningMood, Converter={StaticResource MoodConverter}}" />
+
 
                     <TextBlock 
                           Text="Noc" 
-                          Grid.Row="10" Grid.Column="0"
+                          Grid.Row="7" Grid.Column="0"
                           />
-                    <Slider Grid.Row="11" Grid.Column="0" Maximum="100" Minimum="-100" 
+                    <TextBlock 
+                        TextAlignment="Left"                        
+                        Grid.Row="7" Grid.Column="1" Text="{Binding ListViewModel.SelectedEntry.Attributes.NightMood, Converter={StaticResource MoodConverter}}" />
+
+                    <Slider Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2"
+                            Maximum="100" Minimum="-100" 
                             Width="240"
                             Value="{Binding ListViewModel.SelectedEntry.Attributes.NightMood}" />
-                    <TextBlock 
-                        Margin="12,12,12,40"
-                        Grid.Row="12" Grid.Column="0" Text="{Binding ListViewModel.SelectedEntry.Attributes.MorningMood, Converter={StaticResource MoodConverter}}" />
                 </Grid>
 
                  </Border>   
 
-                <Border Grid.Column="1" CornerRadius="5" BorderThickness="1" UseLayoutRounding="True" 
+                <Border Grid.Column="1" CornerRadius="5" BorderThickness="0" UseLayoutRounding="True" 
                     BorderBrush="DarkOliveGreen" Margin="6">
             
                     <Grid Margin="20" 
