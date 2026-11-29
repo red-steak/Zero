@@ -11,7 +11,7 @@
 <Grid RowDefinitions="Auto, Auto, *">
 
     <TextBlock Text="Tagy" 
-               Margin="5"
+               Margin="2"
                Grid.Row="0"
                FontWeight="SemiBold" />
 
@@ -21,9 +21,9 @@
         <!-- AutoCompleteBox pro našeptávání existujících tagů -->
         <AutoCompleteBox 
             Width="160"
-            Margin="12,12,0,12"
+            Margin="5,5,0,5"
             BorderThickness="0,0,0,1"
-            ItemsSource="{Binding AllTagsStrings}"
+            ItemsSource="{Binding DiaryListViewModel.MainViewModel.AllTagsStrings}"
                             Text="{Binding NewTagInput, Mode=TwoWay}"                            
                             PlaceholderText="Tag ... + enter"
                             FilterMode="Contains"

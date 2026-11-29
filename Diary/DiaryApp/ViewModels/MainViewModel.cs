@@ -1,12 +1,11 @@
-﻿using Avalonia;
-using Avalonia.Controls;
-using Avalonia.Platform.Storage;
+﻿using Avalonia.Platform.Storage;
 using AvaloniaEdit.Utils;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
 using DiaryApp.Enums;
 using DiaryApp.Messages;
+using DiaryApp.Models;
 using DiaryApp.Servicies;
 using System;
 using System.Collections.ObjectModel;
@@ -44,6 +43,13 @@ public partial class MainViewModel : ViewModelBase
         };
 
         ListViewModel = new(this);
+
+        AllTags.CollectionChanged += (o, e) =>
+        {
+            AllTagsStrings.Clear();
+            AllTagsStrings.AddRange(AllTags.Select(x => x.Value));
+        };
+
     }
 
     [RelayCommand] void Exit()
@@ -57,6 +63,9 @@ public partial class MainViewModel : ViewModelBase
         _messeneger.Send<MinimalizeMessage>(new());
     }
 
+    public ObservableCollection<Tag> AllTags { get; set; } = [];
+    public ObservableCollection<string> AllTagsStrings { get; set; } = [];
+
 
     [RelayCommand] void OpenDocument()
     {
@@ -67,7 +76,7 @@ public partial class MainViewModel : ViewModelBase
         }
         catch (Exception ex)
         {
-             MessError($"'MyDiary.pdf' neexistuje ve složce: '{Folder}'. [Uložit & Publikovat]");
+             MessError($"'MyDiary.pdf' neexistuje ve složce: '{Folder}'. [Uložit]");
         }
     }
 
@@ -109,6 +118,7 @@ public partial class MainViewModel : ViewModelBase
                     FreeTimeActivity = f.FreeTimeActivity
                 };
 
+                entry.Attributes.AssignAtributtes(f.Attributes);
                 entry.Tags.AddRange(f.Tags.Select(x => new Tag(x, entry)));
                 
                 return entry;
@@ -216,6 +226,7 @@ public partial class MainViewModel : ViewModelBase
             Note = e.Note,
             DateAndTime = e.Date,
             FreeTimeActivity = e.FreeTimeActivity,
+            Attributes = new Attributes().AssignAttributes(e.Attributes),
             Tags = [.. e.Tags.Select(x => x.Value)],
             Trip = e.Trip.HasValue && e.Trip.Value,
             WorkKind = e.WorkDayKind

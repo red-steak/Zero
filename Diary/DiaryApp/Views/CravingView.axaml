@@ -7,14 +7,14 @@
              xmlns:vm="using:DiaryApp.ViewModels"
              x:Class="DiaryApp.Views.CravingView"
              x:DataType="vm:MainViewModel">
-    <Border Grid.Column="1" CornerRadius="5" BorderThickness="0,0,0,0" UseLayoutRounding="True" BorderBrush="DarkOliveGreen" Margin="0">
+    <Border CornerRadius="5" BorderThickness="0,0,0,0" UseLayoutRounding="True" BorderBrush="DarkOliveGreen" Margin="0">
 
         <Grid 
-            Margin="5" 
+            Margin="0" 
             ColumnDefinitions="Auto, Auto"  
             RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto">
 
-            <TextBlock Padding="12" Text="Chutě" Grid.ColumnSpan="2"/>
+            <TextBlock HorizontalAlignment="Stretch" TextAlignment="Center" Padding="5" Text="Chutě" Grid.ColumnSpan="2"/>
             
             <TextBlock 
                     Text="Ráno" 
@@ -23,14 +23,16 @@
 
             <TextBlock 
                 TextAlignment="Left"
-                Grid.Row="1" Grid.Column="1" Text="{Binding ListViewModel.SelectedEntry.Attributes.MorningCraving, Converter={StaticResource CravingConverter}}" />
+                Grid.Row="1" Grid.Column="1" 
+                Foreground="{Binding ListViewModel.SelectedEntry.Attributes.MorningCraving, Converter={StaticResource CravingToForegroundConverter}}"
+                Text="{Binding ListViewModel.SelectedEntry.Attributes.MorningCraving, Converter={StaticResource CravingConverter}}" />
 
             <Slider 
                 Foreground="{Binding ListViewModel.SelectedEntry.Attributes.MorningCraving, Converter={StaticResource CravingToForegroundConverter}}"
                 Grid.Row="2" 
                 Grid.Column="0" 
                 Grid.ColumnSpan="2" 
-                Width="260"
+                Width="200"
                 Maximum="120" 
                 Minimum="-120" 
                 Value="{Binding ListViewModel.SelectedEntry.Attributes.MorningCraving}" />
@@ -42,6 +44,8 @@
                     />
             <TextBlock Grid.Row="3" Grid.Column="1" 
                 TextAlignment="Left"
+                                Foreground="{Binding ListViewModel.SelectedEntry.Attributes.DayCraving, Converter={StaticResource CravingToForegroundConverter}}"
+
                 Text="{Binding
 ListViewModel.SelectedEntry.Attributes.DayCraving, Converter={StaticResource CravingConverter}}" />
 
@@ -52,7 +56,7 @@ ListViewModel.SelectedEntry.Attributes.DayCraving, Converter={StaticResource Cra
                     Grid.ColumnSpan="2" 
                     Maximum="120" Minimum="-120" 
                             
-                    Width="260"
+                    Width="200"
                     Value="{Binding ListViewModel.SelectedEntry.Attributes.DayCraving}" />
 
 
@@ -66,13 +70,14 @@ ListViewModel.SelectedEntry.Attributes.DayCraving, Converter={StaticResource Cra
                 Grid.Row="5" 
                 Grid.Column="1" 
                 TextAlignment="Left"
+                                Foreground="{Binding ListViewModel.SelectedEntry.Attributes.EveningCraving, Converter={StaticResource CravingToForegroundConverter}}"
                 Text="{Binding ListViewModel.SelectedEntry.Attributes.EveningCraving, Converter={StaticResource CravingConverter}}" />
 
             <Slider 
                 Foreground="{Binding ListViewModel.SelectedEntry.Attributes.EveningCraving, Converter={StaticResource CravingToForegroundConverter}}"
 
                 Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" Maximum="120" Minimum="-120" 
-                    Width="260"
+                    Width="200"
                     Value="{Binding ListViewModel.SelectedEntry.Attributes.EveningCraving}" />
 
 
@@ -81,14 +86,16 @@ ListViewModel.SelectedEntry.Attributes.DayCraving, Converter={StaticResource Cra
                     Grid.Row="7" Grid.Column="0"
                     />
             <TextBlock 
-                TextAlignment="Left"                        
+                TextAlignment="Left"
+                Foreground="{Binding ListViewModel.SelectedEntry.Attributes.NightCraving, Converter={StaticResource CravingToForegroundConverter}}"
+
                 Grid.Row="7" Grid.Column="1" Text="{Binding ListViewModel.SelectedEntry.Attributes.NightCraving, Converter={StaticResource CravingConverter}}" />
 
             <Slider 
                 Foreground="{Binding ListViewModel.SelectedEntry.Attributes.NightCraving, Converter={StaticResource CravingToForegroundConverter}}"
                 Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2"
                     Maximum="120" Minimum="-120" 
-                    Width="260"
+                    Width="200"
                     Value="{Binding ListViewModel.SelectedEntry.Attributes.NightCraving}" />
         </Grid>
 

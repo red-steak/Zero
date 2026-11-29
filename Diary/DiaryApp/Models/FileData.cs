@@ -14,6 +14,6 @@ namespace DiaryApp.Models
         public string MarkdownContent { get; set; } = string.Empty;
         public bool FreeTimeActivity { get; set; } = false;
         public List<string> Tags { get; set; } = [];
-        public Attributes Attributes { get; set; } = new(0, 0, 0, 0, 0, 0, 0, 0);
+        public Attributes Attributes { get; set; } = new();
     }
 }

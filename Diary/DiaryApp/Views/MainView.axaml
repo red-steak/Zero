@@ -13,7 +13,7 @@ xmlns:md="clr-namespace:Markdown.Avalonia;assembly=Markdown.Avalonia"
 xmlns:mdxaml="https://github.com/whistyun/Markdown.Avalonia"
                xmlns:markdown="clr-namespace:Markdown.Avalonia"
              xmlns:ctxt="clr-namespace:ColorTextBlock.Avalonia;assembly=ColorTextBlock.Avalonia"            
-             >
+             Margin="0">
 
     <!-- Namapování události Loaded na příkaz ve ViewModelu -->
     <i:Interaction.Behaviors>
@@ -22,7 +22,7 @@ xmlns:mdxaml="https://github.com/whistyun/Markdown.Avalonia"
         </ia:EventTriggerBehavior>
     </i:Interaction.Behaviors>
 
-    <Grid RowDefinitions="*, Auto, Auto" ColumnDefinitions="320, *">
+    <Grid RowDefinitions="*, Auto, Auto" ColumnDefinitions="140, *">
 
         <ComboBox 
             BorderThickness="0,0,0,0"
@@ -73,24 +73,24 @@ xmlns:mdxaml="https://github.com/whistyun/Markdown.Avalonia"
                         <DataTemplate>
                             <Border
                                 HorizontalAlignment="Stretch"
-                                Padding="6"
+                                Padding="0"
                                 CornerRadius="5"
                                 BorderThickness="0"
                                 BorderBrush="DarkOliveGreen">
-                                <Grid ColumnDefinitions="30,*">                                
+                                <Grid ColumnDefinitions="26,*">                                
                                     <ItemsControl 
                                         Grid.Column="1"
                                         HorizontalAlignment="Stretch">
                                         <TextBlock
-                                            MaxWidth="200"
+                                            MaxWidth="100"
                                             TextWrapping="Wrap"                                                                                       Background="Transparent"
                                             Text="{Binding Date, StringFormat={}{0:d. MMMM dddd [yyyy]}}" />
                                         <TextBlock
-                                            FontSize="10.5"
-                                            MaxWidth="200"
+                                            FontSize="11"
+                                            MaxWidth="100"
                                             TextWrapping="Wrap"
                                             DockPanel.Dock="Bottom"
-                                            Foreground="DarkGreen"
+                                            Foreground="NavajoWhite"
                                              
                                             Background="Transparent" 
                                             Text="{Binding Note}"/>
@@ -121,7 +121,7 @@ xmlns:mdxaml="https://github.com/whistyun/Markdown.Avalonia"
                 <TabItem Header="Vlastnosti">
                     <Border 
                         UseLayoutRounding="True" CornerRadius="5" BorderThickness="0" BorderBrush="DarkOliveGreen">
-                         <views:PropertiesView Margin="12,0" />
+                         <views:PropertiesView Margin="0" />
                     </Border>
                 </TabItem>
                 
@@ -130,7 +130,9 @@ xmlns:mdxaml="https://github.com/whistyun/Markdown.Avalonia"
                         VerticalAlignment="Stretch"  
                         Margin="2" UseLayoutRounding="True" CornerRadius="5" BorderThickness="0" BorderBrush="DarkOliveGreen">
                         <ScrollViewer VerticalAlignment="Stretch" VerticalContentAlignment="Stretch">
-                            <TextBox AcceptsReturn="True"  
+                            <TextBox 
+                                Background="Transparent"
+                                AcceptsReturn="True"  
                                 TextWrapping="Wrap"
                                      Text="{Binding ListViewModel.SelectedEntry.EditorViewModel.MarkdownText, Mode=TwoWay}" />
                 

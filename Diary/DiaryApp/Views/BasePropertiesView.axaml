@@ -8,32 +8,29 @@
              x:Class="DiaryApp.Views.BasePropertiesView"
              x:DataType="vm:MainViewModel" Padding="5">
 
-    <Grid ColumnDefinitions="300, 260" RowDefinitions="Auto, Auto, Auto">
+    <Grid ColumnDefinitions="200, 260" RowDefinitions="Auto, Auto, Auto">
         <StackPanel Orientation="Horizontal" Grid.Column="0" Grid.Row="0" >
-            <TextBlock Text="Datum" Margin="12"/>
+            <TextBlock Text="Datum" Margin="2"/>
             <CalendarDatePicker
                 BorderThickness="0,0,0,1"
                 VerticalAlignment="Center"
                 Margin="12"
-                SelectedDate="{Binding ListViewModel.SelectedEntry.Date}" 
-                    FontWeight="Bold" FontSize="16" />                
+                SelectedDate="{Binding ListViewModel.SelectedEntry.Date}" />                
         </StackPanel>            
 
         <StackPanel 
             Grid.Column="1"  Grid.Row="0"  
-            Orientation="Horizontal"
-            Margin="5">
-            <TextBlock Margin="5" Text="Poznámka"/>    
+            Orientation="Horizontal">
+            <TextBlock Margin="2" Text="Poznámka"/>    
             <TextBox                     
                 BorderThickness="0,0,0,1"
+                Foreground="NavajoWhite"
                 Margin="5"
                 TextWrapping="Wrap"
-                Width="160"
+                Width="170"
                 Text="{Binding ListViewModel.SelectedEntry.Note}"
-                FontWeight="SemiBold" FontSize="16"                     
                 PlaceholderText="Poznámka"/>
         </StackPanel>
-
                 
         <views:TagsView 
             Grid.Column="1" Grid.Row="1" 
@@ -46,11 +43,11 @@
             Grid.Column="0"  Grid.Row="1" >
             <StackPanel
                 Margin="5"
-                Orientation="Horizontal">
-                <TextBlock Text="Práce" Margin="12"/>
+                Orientation="Vertical">
+                <TextBlock Text="Práce" Margin="2"/>
                 <ComboBox 
                     BorderThickness="0,0,0,1"
-                    PlaceholderText="Vyberte dnešní druh práce"
+                    PlaceholderText="Vyberte dnešní..."
                         DisplayMemberBinding="{Binding Name}"
                         SelectedValueBinding="{Binding .}"
                         AutoScrollToSelectedItem="True"                                  

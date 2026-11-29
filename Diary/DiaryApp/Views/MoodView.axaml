@@ -11,11 +11,11 @@
     <Border Grid.Column="0" CornerRadius="5" BorderThickness="0,0,0,0" UseLayoutRounding="True" BorderBrush="DarkOliveGreen" Margin="0">
 
         <Grid 
-            Margin="5" 
+            Margin="2" 
             ColumnDefinitions="Auto, Auto"  
             RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto">
 
-            <TextBlock Padding="12" Text="Nálada" Grid.ColumnSpan="2"/>
+            <TextBlock HorizontalAlignment="Stretch" TextAlignment="Center" Padding="5" Text="Nálada" Grid.ColumnSpan="2"/>
             
             <TextBlock 
                     Text="Ráno" 
@@ -23,6 +23,8 @@
                     />
 
             <TextBlock 
+                Foreground="{Binding ListViewModel.SelectedEntry.Attributes.MorningMood, Converter={StaticResource MoodToForegroundConverter}}"
+
                 TextAlignment="Left"
                 Grid.Row="1" Grid.Column="1" Text="{Binding ListViewModel.SelectedEntry.Attributes.MorningMood, Converter={StaticResource MoodConverter}}" />
 
@@ -31,7 +33,7 @@
                 Grid.Row="2" 
                 Grid.Column="0" 
                 Grid.ColumnSpan="2" 
-                Width="260"
+                Width="200"
                 Maximum="100" 
                 Minimum="-100" 
                 Value="{Binding ListViewModel.SelectedEntry.Attributes.MorningMood}" />
@@ -44,6 +46,7 @@
                     Grid.Row="3" Grid.Column="0"
                     />
             <TextBlock Grid.Row="3" Grid.Column="1" 
+                Foreground="{Binding ListViewModel.SelectedEntry.Attributes.DayMood, Converter={StaticResource MoodToForegroundConverter}}"
                 TextAlignment="Left"
                 Text="{Binding
         ListViewModel.SelectedEntry.Attributes.DayMood, Converter={StaticResource MoodConverter}}" />
@@ -55,7 +58,7 @@
                     Grid.ColumnSpan="2" 
                     Maximum="100" Minimum="-100" 
                             
-                    Width="260"
+                    Width="200"
                     Value="{Binding ListViewModel.SelectedEntry.Attributes.DayMood}" />
 
 
@@ -68,6 +71,7 @@
             <TextBlock 
                 Grid.Row="5" 
                 Grid.Column="1" 
+                Foreground="{Binding ListViewModel.SelectedEntry.Attributes.EveningMood, Converter={StaticResource MoodToForegroundConverter}}"
                 TextAlignment="Left"
                 Text="{Binding ListViewModel.SelectedEntry.Attributes.EveningMood, Converter={StaticResource MoodConverter}}" />
 
@@ -75,7 +79,7 @@
                 Foreground="{Binding ListViewModel.SelectedEntry.Attributes.EveningMood, Converter={StaticResource MoodToForegroundConverter}}"
 
                 Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" Maximum="100" Minimum="-100" 
-                    Width="260"
+                    Width="200"
                     Value="{Binding ListViewModel.SelectedEntry.Attributes.EveningMood}" />
 
 
@@ -85,13 +89,16 @@
                     />
             <TextBlock 
                 TextAlignment="Left"                        
-                Grid.Row="7" Grid.Column="1" Text="{Binding ListViewModel.SelectedEntry.Attributes.NightMood, Converter={StaticResource MoodConverter}}" />
+                Grid.Row="7" Grid.Column="1"         
+                Foreground="{Binding ListViewModel.SelectedEntry.Attributes.NightMood, Converter={StaticResource MoodToForegroundConverter}}"
+
+                Text="{Binding ListViewModel.SelectedEntry.Attributes.NightMood, Converter={StaticResource MoodConverter}}" />
 
             <Slider 
                 Foreground="{Binding ListViewModel.SelectedEntry.Attributes.NightMood, Converter={StaticResource MoodToForegroundConverter}}"
                 Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2"
                     Maximum="100" Minimum="-100" 
-                    Width="260"
+                    Width="200"
                     Value="{Binding ListViewModel.SelectedEntry.Attributes.NightMood}" />
         </Grid>
     </Border>

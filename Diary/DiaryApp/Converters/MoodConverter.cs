@@ -23,7 +23,7 @@ namespace DiaryApp.Converters
             d.Add(20, "celkem to jde");
             d.Add(40, "je dobře");
             d.Add(60, "spokojenost");
-            d.Add(80, " velká spokojenost / štěstí");
+            d.Add(80, "velká spokojenost");
             d.Add(100, "naprostá nirvána");
 
             int selector = (int)Math.Round((decimal)(val / 20)) * 20; 

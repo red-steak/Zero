@@ -15,8 +15,8 @@
         VerticalScrollBarVisibility="Auto">
         <WrapPanel>
             <views:BasePropertiesView />
-            <views:MoodView />
-            <views:CravingView />
+            <views:MoodView Margin="2"/>
+            <views:CravingView Margin="2"/>
         </WrapPanel>
     </ScrollViewer>
 
