@@ -6,18 +6,26 @@
             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:vm="using:DiaryApp.ViewModels"
              x:Class="DiaryApp.Views.TagsView"
-             x:DataType="vm:DiaryEntryViewModel"
-             Padding="6">
-<StackPanel Spacing="10">
-    <TextBlock Text="Tagy" FontWeight="SemiBold" />
+             x:DataType="vm:DiaryEntryViewModel">
 
-    <Grid ColumnDefinitions="360, Auto">
+<Grid RowDefinitions="Auto, Auto, *">
+
+    <TextBlock Text="Tagy" 
+               Margin="5"
+               Grid.Row="0"
+               FontWeight="SemiBold" />
+
+    <Grid 
+        Grid.Row="1"
+        ColumnDefinitions="Auto, Auto">
         <!-- AutoCompleteBox pro našeptávání existujících tagů -->
         <AutoCompleteBox 
+            Width="160"
+            Margin="12,12,0,12"
             BorderThickness="0,0,0,1"
-            ItemsSource="{Binding AllTags}"
-                            Text="{Binding NewTagInput, Mode=TwoWay}"
-                            PlaceholderText="Napiš tagy oddělené čárkou (např. práce, myšlenky)..."
+            ItemsSource="{Binding AllTagsStrings}"
+                            Text="{Binding NewTagInput, Mode=TwoWay}"                            
+                            PlaceholderText="Tag ... + enter"
                             FilterMode="Contains"
                             MinimumPrefixLength="1"
                             >
@@ -34,32 +42,37 @@
 
     
         <HyperlinkButton Grid.Column="1" 
+                Margin="0,12"
                 Background="Transparent"
                 Content="Přidat" 
                 Command="{Binding AddTagCommand}" 
-                Margin="8,0,0,0"
                 VerticalAlignment="Stretch" />
     </Grid>
 
     <!-- Seznam aktivních tagů (zalamovací mřížka) -->
-    <ItemsControl
-        ItemsSource="{Binding Tags}">
-        <ItemsControl.ItemsPanel>
-            <ItemsPanelTemplate>
-                <WrapPanel Orientation="Horizontal" />
-            </ItemsPanelTemplate>
-        </ItemsControl.ItemsPanel>
-        <ItemsControl.ItemTemplate>
-            <DataTemplate>
-                <Border Background="Transparent" CornerRadius="4" Padding="1" Margin="8,2">
-                    <StackPanel Orientation="Horizontal" Spacing="1">
-                        <TextBlock Text="{Binding .}" Padding="8,8,0,2"/>
-                        <Button Background="Transparent" Foreground="DarkRed" Content="×" Command="{Binding Entry.RemoveTagCommand}" CommandParameter="{Binding .}" />
-                    </StackPanel>
-                </Border>
-            </DataTemplate>
-        </ItemsControl.ItemTemplate>   
-    </ItemsControl>
-
-</StackPanel>
+    <ScrollViewer
+        Margin="12"
+        Grid.Row="2"
+        HorizontalAlignment="Stretch"
+        VerticalAlignment="Stretch">
+        <ItemsControl
+            ItemsSource="{Binding Tags}">
+            <ItemsControl.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <WrapPanel Orientation="Horizontal" />
+                </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+                <DataTemplate>
+                    <Border Background="Transparent" CornerRadius="4" Padding="1" Margin="8,2">
+                        <StackPanel Orientation="Horizontal" Spacing="1">
+                            <TextBlock Text="{Binding .}" Padding="8,8,0,2"/>
+                            <Button Background="Transparent" Foreground="DarkRed" Content="×" Command="{Binding Entry.RemoveTagCommand}" CommandParameter="{Binding .}" />
+                        </StackPanel>
+                    </Border>
+                </DataTemplate>
+            </ItemsControl.ItemTemplate>   
+        </ItemsControl>
+    </ScrollViewer>
+</Grid>
 </UserControl>

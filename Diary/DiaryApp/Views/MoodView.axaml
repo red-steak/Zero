@@ -1,0 +1,98 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+        
+             xmlns:i="using:Avalonia.Xaml.Interactivity"
+             xmlns:ia="using:Avalonia.Xaml.Interactions.Core"
+        
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DiaryApp.ViewModels"
+             x:Class="DiaryApp.Views.MoodView"
+             x:DataType="vm:MainViewModel">
+
+    <Border Grid.Column="0" CornerRadius="5" BorderThickness="0,0,0,0" UseLayoutRounding="True" BorderBrush="DarkOliveGreen" Margin="0">
+
+        <Grid 
+            Margin="5" 
+            ColumnDefinitions="Auto, Auto"  
+            RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto, Auto">
+
+            <TextBlock Padding="12" Text="Nálada" Grid.ColumnSpan="2"/>
+            
+            <TextBlock 
+                    Text="Ráno" 
+                    Grid.Row="1" Grid.Column="0"
+                    />
+
+            <TextBlock 
+                TextAlignment="Left"
+                Grid.Row="1" Grid.Column="1" Text="{Binding ListViewModel.SelectedEntry.Attributes.MorningMood, Converter={StaticResource MoodConverter}}" />
+
+            <Slider 
+                Foreground="{Binding ListViewModel.SelectedEntry.Attributes.MorningMood, Converter={StaticResource MoodToForegroundConverter}}"
+                Grid.Row="2" 
+                Grid.Column="0" 
+                Grid.ColumnSpan="2" 
+                Width="260"
+                Maximum="100" 
+                Minimum="-100" 
+                Value="{Binding ListViewModel.SelectedEntry.Attributes.MorningMood}" />
+
+
+
+
+            <TextBlock 
+                    Text="Přes den" 
+                    Grid.Row="3" Grid.Column="0"
+                    />
+            <TextBlock Grid.Row="3" Grid.Column="1" 
+                TextAlignment="Left"
+                Text="{Binding
+        ListViewModel.SelectedEntry.Attributes.DayMood, Converter={StaticResource MoodConverter}}" />
+
+            <Slider Grid.Row="4" Grid.Column="0" 
+                Foreground="{Binding ListViewModel.SelectedEntry.Attributes.DayMood, Converter={StaticResource MoodToForegroundConverter}}"
+
+
+                    Grid.ColumnSpan="2" 
+                    Maximum="100" Minimum="-100" 
+                            
+                    Width="260"
+                    Value="{Binding ListViewModel.SelectedEntry.Attributes.DayMood}" />
+
+
+
+            <TextBlock 
+                    Text="Večer" 
+                    Grid.Row="5" Grid.Column="0"
+                    />
+                    
+            <TextBlock 
+                Grid.Row="5" 
+                Grid.Column="1" 
+                TextAlignment="Left"
+                Text="{Binding ListViewModel.SelectedEntry.Attributes.EveningMood, Converter={StaticResource MoodConverter}}" />
+
+            <Slider 
+                Foreground="{Binding ListViewModel.SelectedEntry.Attributes.EveningMood, Converter={StaticResource MoodToForegroundConverter}}"
+
+                Grid.Row="6" Grid.Column="0" Grid.ColumnSpan="2" Maximum="100" Minimum="-100" 
+                    Width="260"
+                    Value="{Binding ListViewModel.SelectedEntry.Attributes.EveningMood}" />
+
+
+            <TextBlock 
+                    Text="Noc" 
+                    Grid.Row="7" Grid.Column="0"
+                    />
+            <TextBlock 
+                TextAlignment="Left"                        
+                Grid.Row="7" Grid.Column="1" Text="{Binding ListViewModel.SelectedEntry.Attributes.NightMood, Converter={StaticResource MoodConverter}}" />
+
+            <Slider 
+                Foreground="{Binding ListViewModel.SelectedEntry.Attributes.NightMood, Converter={StaticResource MoodToForegroundConverter}}"
+                Grid.Row="8" Grid.Column="0" Grid.ColumnSpan="2"
+                    Maximum="100" Minimum="-100" 
+                    Width="260"
+                    Value="{Binding ListViewModel.SelectedEntry.Attributes.NightMood}" />
+        </Grid>
+    </Border>
+</UserControl>

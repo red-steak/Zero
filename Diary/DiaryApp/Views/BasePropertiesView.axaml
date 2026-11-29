@@ -1,0 +1,72 @@
+﻿<UserControl xmlns="https://github.com/avaloniaui"
+        
+             xmlns:i="using:Avalonia.Xaml.Interactivity"
+             xmlns:ia="using:Avalonia.Xaml.Interactions.Core"
+             xmlns:views="using:DiaryApp.Views"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:DiaryApp.ViewModels"
+             x:Class="DiaryApp.Views.BasePropertiesView"
+             x:DataType="vm:MainViewModel" Padding="5">
+
+    <Grid ColumnDefinitions="300, 260" RowDefinitions="Auto, Auto, Auto">
+        <StackPanel Orientation="Horizontal" Grid.Column="0" Grid.Row="0" >
+            <TextBlock Text="Datum" Margin="12"/>
+            <CalendarDatePicker
+                BorderThickness="0,0,0,1"
+                VerticalAlignment="Center"
+                Margin="12"
+                SelectedDate="{Binding ListViewModel.SelectedEntry.Date}" 
+                    FontWeight="Bold" FontSize="16" />                
+        </StackPanel>            
+
+        <StackPanel 
+            Grid.Column="1"  Grid.Row="0"  
+            Orientation="Horizontal"
+            Margin="5">
+            <TextBlock Margin="5" Text="Poznámka"/>    
+            <TextBox                     
+                BorderThickness="0,0,0,1"
+                Margin="5"
+                TextWrapping="Wrap"
+                Width="160"
+                Text="{Binding ListViewModel.SelectedEntry.Note}"
+                FontWeight="SemiBold" FontSize="16"                     
+                PlaceholderText="Poznámka"/>
+        </StackPanel>
+
+                
+        <views:TagsView 
+            Grid.Column="1" Grid.Row="1" 
+            DataContext="{Binding ListViewModel.SelectedEntry}" 
+            HorizontalAlignment="Stretch"
+            VerticalAlignment="Stretch"
+            Margin="0"/>
+
+        <ItemsControl
+            Grid.Column="0"  Grid.Row="1" >
+            <StackPanel
+                Margin="5"
+                Orientation="Horizontal">
+                <TextBlock Text="Práce" Margin="12"/>
+                <ComboBox 
+                    BorderThickness="0,0,0,1"
+                    PlaceholderText="Vyberte dnešní druh práce"
+                        DisplayMemberBinding="{Binding Name}"
+                        SelectedValueBinding="{Binding .}"
+                        AutoScrollToSelectedItem="True"                                  
+                        SelectedItem="{Binding ListViewModel.SelectedEntry.WorkDayKind}"
+                        ItemsSource="{Binding ListViewModel.WorkKinds}"
+                        Margin="5" />
+            </StackPanel>
+            <CheckBox 
+                Margin="5"
+                IsChecked="{Binding ListViewModel.SelectedEntry.Trip}"
+                    Content="Cestování" />
+            <CheckBox 
+                Margin="5"
+                IsThreeState="True" 
+                IsChecked="{Binding ListViewModel.SelectedEntry.FreeTimeActivity, Mode=TwoWay}"
+                Content="Aktivita ve volném čase" />
+        </ItemsControl>
+    </Grid>
+</UserControl>

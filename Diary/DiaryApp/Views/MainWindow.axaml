@@ -31,10 +31,10 @@
                 <StackPanel Margin="0" Orientation="Horizontal">
 
                     <Button 
-                        Padding="0"
+                        Padding="4,0"
                         Command="{Binding MinimalizeCommand}" 
                         Background="Transparent"
-                        Width="20" 
+                        Width="28" 
                         HorizontalContentAlignment="Right" 
                         VerticalContentAlignment="Top" 
                         FontWeight="SemiBold" 
@@ -43,10 +43,10 @@
 
                     <Button 
                         Margin="0"
-                        Padding="0"
+                        Padding="4,0"
                         Command="{Binding ExitCommand}" 
                         Background="Transparent"
-                        Width="20" 
+                        Width="28" 
                         HorizontalContentAlignment="Right" 
                         VerticalContentAlignment="Top" 
                         FontWeight="SemiBold" 

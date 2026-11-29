@@ -1,7 +1,9 @@
-﻿using CommunityToolkit.Mvvm.ComponentModel;
+﻿using AvaloniaEdit.Utils;
+using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using System;
 using System.Collections.ObjectModel;
+using System.Collections.Specialized;
 using System.Linq;
 
 namespace DiaryApp.ViewModels;
@@ -11,13 +13,50 @@ public partial class DiaryEntryViewModel: ViewModelBase
     public DiaryEntryViewModel(DiaryListViewModel diaryListViewModel)
     {
         DiaryListViewModel = diaryListViewModel;
+
+        Tags.CollectionChanged += Tags_CollectionChanged;
+
         AllTags.CollectionChanged += (o, e) =>
         {
             foreach (var entry in DiaryListViewModel.Entries)
             {
-                entry.AllTags = AllTags;
+                if (entry == this) break;
+
+                if (e.Action == NotifyCollectionChangedAction.Add) entry.AllTags.AddRange(e.NewItems!.Cast<Tag>());
+                if (e.Action == NotifyCollectionChangedAction.Remove) entry.AllTags.Remove(e.OldItems!.Cast<Tag>().ToArray()[0]);
+
+                entry.AllTagsStrings.Clear();
+                entry.AllTagsStrings.AddRange(AllTags.Select(x => x.Value));
             }
         };
+    }
+
+    private void Tags_CollectionChanged(object? sender, NotifyCollectionChangedEventArgs e)
+    {
+        if (e.Action == NotifyCollectionChangedAction.Add) 
+        {
+            foreach (var t in e.NewItems!.Cast<Tag>())
+            {
+                if (!AllTags.Any(x => x.Value == t.Value))
+                {
+                    AllTags.Add(new(t.Value, this));
+                }
+            }            
+        }
+
+        if (e.Action == NotifyCollectionChangedAction.Remove)
+        {
+            foreach (var t in e.OldItems!.Cast<Tag>())
+            {
+                var x = AllTags.FirstOrDefault(x => x.Value == t.Value);
+                if (x is not null)
+                {
+                    AllTags.Remove(x);
+                }
+            }
+        }
+
+
     }
 
     public DiaryListViewModel DiaryListViewModel { get; }
@@ -36,11 +75,14 @@ public partial class DiaryEntryViewModel: ViewModelBase
 
     public ObservableCollection<Tag> AllTags { get; set; } = [];
 
+    public ObservableCollection<string> AllTagsStrings { get; set; } = [];
+
     public AttributesViewModel Attributes { get; } = new();
 
     // Tato metoda se automaticky zavolá pokaždé, když se změní NewTagInput (díky CommunityToolkitu)
     partial void OnNewTagInputChanged(string value)
     {
+
         if (string.IsNullOrEmpty(value)) return;
 
         // Pokud uživatel napsal čárku, okamžitě oddělíme tag
@@ -95,14 +137,16 @@ public partial class DiaryEntryViewModel: ViewModelBase
     [RelayCommand]
     private void RemoveTag(Tag tag)
     {
-        if (Tags.Any(x => x.Value == tag.Value))
+        var t = Tags.FirstOrDefault(x => x.Value == tag.Value);
+        if (t is not null)
         {
-            Tags.Remove(tag);
+            Tags.Remove(t);
         }
-        if (AllTags.Count(x => x.Value == tag.Value) == 1)
+
+        var at = AllTags.FirstOrDefault(x => x.Value == tag.Value);
+        if (at is not null)
         {
-            var allTagsTag = AllTags.First(x => x.Value == tag.Value);
-            AllTags.Remove(allTagsTag);
+            AllTags.Remove(at);
         }
     }
 

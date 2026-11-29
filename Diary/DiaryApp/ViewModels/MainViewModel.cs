@@ -1,6 +1,7 @@
 ﻿using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Platform.Storage;
+using AvaloniaEdit.Utils;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
@@ -108,8 +109,8 @@ public partial class MainViewModel : ViewModelBase
                     FreeTimeActivity = f.FreeTimeActivity
                 };
 
-                entry.Tags = [..f.Tags.Select(x => new Tag(x, entry))];
-
+                entry.Tags.AddRange(f.Tags.Select(x => new Tag(x, entry)));
+                
                 return entry;
             }).OrderByDescending(x => x.Date)
         ];

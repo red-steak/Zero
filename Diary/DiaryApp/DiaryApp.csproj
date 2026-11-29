@@ -59,8 +59,17 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Compile Update="Views\CravingView.axaml.cs">
+      <DependentUpon>CravingView.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Views\BasePropertiesView.axaml.cs">
+      <DependentUpon>BasePropertiesView.axaml</DependentUpon>
+    </Compile>
     <Compile Update="Views\PropertiesView.axaml.cs">
       <DependentUpon>PropertiesView.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Views\MoodView.axaml.cs">
+      <DependentUpon>MoodView.axaml</DependentUpon>
     </Compile>
     <Compile Update="Views\TagsView.axaml.cs">
       <DependentUpon>TagsView.axaml</DependentUpon>
